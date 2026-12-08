@@ -909,8 +909,9 @@ class MotorElement(Element):
         frequency_s : float or pint.Quantity
             IGBT switching frequency [rad/s].
         time_step : float, optional
-            Time step for the simulation [s].
-            Default is None, which uses the inverter switching period / 200.
+            Time step for the simulation [s]. Default is None, which uses
+            1e-6 s (200 samples per switching period at the default 5 kHz
+            switching frequency).
         load_torque_entrance_time : float, optional
             Time when load torque is applied to the motor shaft [s].
             Default is half the simulation time.
@@ -976,7 +977,7 @@ class MotorElement(Element):
 
         results = self.run(
             t,
-            time_step=time_step or inverter.Ts / 200,
+            time_step=time_step or 1e-6,
             load_torque_entrance_time=load_torque_entrance_time,
             load_torque_ratio=load_torque_ratio,
             element=inverter,
@@ -1010,8 +1011,9 @@ class MotorElement(Element):
         t : array-like
             Time points to store the computed solution [s].
         time_step : float, optional
-            Time step for the simulation [s].
-            Default is None, which uses the inverter switching period / 200.
+            Time step for the simulation [s]. Default is None, which uses
+            1e-6 s (200 samples per switching period at the default 5 kHz
+            switching frequency).
         load_torque_entrance_time : float, optional
             Time when load torque is applied to the motor shaft [s].
             Default is half the simulation time.
@@ -1089,7 +1091,7 @@ class MotorElement(Element):
 
         results = self.run(
             t,
-            time_step=time_step or (2 * np.pi / frequency_s) / 200,
+            time_step=time_step or 1e-6,
             load_torque_entrance_time=load_torque_entrance_time,
             load_torque_ratio=load_torque_ratio,
             element=inverter,
